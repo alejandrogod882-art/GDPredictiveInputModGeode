@@ -222,7 +222,6 @@ dst->m_gravityMod = src->m_gravityMod;
 dst->m_stateForce = src->m_stateForce;
 dst->m_stateForceVector = src->m_stateForceVector;
 dst->m_affectedByForces = src->m_affectedByForces;
-dst->m_jumpPadRelated = src->m_jumpPadRelated;
 dst->m_lastMovedTime = src->m_lastMovedTime;
 dst->m_playerSpeedAC = src->m_playerSpeedAC;
 dst->m_fixRobotJump = src->m_fixRobotJump;
