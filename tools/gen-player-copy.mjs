@@ -47,14 +47,6 @@ const unsupportedFields = new Set([
     "m_ringRelatedSet",
 ]);
 
-const unsupportedFields = new Set([
-    "m_stateNoStickX",
-    "m_stateNoStickY",
-    "m_stateUnk2",
-    "m_jumpPadRelated",
-    "m_ringRelatedSet",
-]);
-
 const out = [];
 let skipped = [];
 
