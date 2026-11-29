@@ -38,13 +38,38 @@ const containers = new Set([
     "m_potentialSlopeMap", "m_rotateObjectsRelated",
 ]);
 
+// Fields unavailable in the current Geode bindings.
+const unsupportedFields = new Set([
+    "m_stateNoStickX",
+    "m_stateNoStickY",
+    "m_stateUnk2",
+    "m_jumpPadRelated",
+    "m_ringRelatedSet",
+]);
+
+const unsupportedFields = new Set([
+    "m_stateNoStickX",
+    "m_stateNoStickY",
+    "m_stateUnk2",
+    "m_jumpPadRelated",
+    "m_ringRelatedSet",
+]);
+
 const out = [];
 let skipped = [];
+
 for (let i = start + 1; i < lines.length && !/^}/.test(lines[i]); i++) {
     const m = lines[i].match(/^\s+([A-Za-z_][\w:<>, ]*?\*?)\s+(m_\w+)(\[(\d+)\])?;/);
     if (!m) continue;
+
     const [, type, name, , arrayLen] = m;
     const t = type.trim();
+
+    if (unsupportedFields.has(name)) {
+        skipped.push(`${t} ${name}`);
+        continue;
+    }
+
     if (arrayLen && copyable.has(t)) {
         out.push(`std::copy(std::begin(src->${name}), std::end(src->${name}), std::begin(dst->${name}));`);
     } else if (copyable.has(t) || levelPointers.has(name) || containers.has(name)) {
